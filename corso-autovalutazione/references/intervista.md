@@ -13,13 +13,22 @@ Regola di fondo: chiedi solo ciò che cambia un parametro del corso. Se la rispo
 - Se l'utente ha fretta o non c'è
 
 ## Primo tempo: formato
-Tre domande in un solo messaggio.
+Quattro domande in un solo messaggio.
 
 | Domanda | Opzioni | Che cosa decide |
 |---|---|---|
 | Ritmo | A) poco ogni giorno; B) un'unica sessione; C) un'unica sessione più brevi richiami nei giorni successivi | A e C: `padronanza: "giorni"`. B: `padronanza: "sessione"`. Vedi la tabella sotto. |
 | Tempo | Minuti per sessione; eventuale scadenza (esame, audit, avvio di un lavoro) | Numero di capitoli e di domande; `sessione`; `giorniConsolidamento` |
 | Destinatari | Solo l'utente; un gruppo | `squadra`, `attestato`, tono della missione, capacità da dichiarare |
+| Complessità | A) essenziale: i concetti chiave e il lessico; B) operativo: saper applicare a casi tipici; C) avanzato: casi limite, compromessi, giudizio motivato | Livelli di Bloom, `livello` delle domande, complessità degli scenari. Vedi la tabella sotto. |
+
+La complessità è il punto d'arrivo del corso, non il livello di partenza di chi lo segue (quello si chiede nel secondo tempo): un esperto può volere un ripasso essenziale, un principiante un percorso che arrivi all'avanzato. Se le due risposte sono lontane, per esempio principiante e avanzato, aumenta i capitoli e fai salire la difficoltà con gradualità, oppure proponi due corsi.
+
+| Complessità | Come cambia la banca di domande |
+|---|---|
+| Essenziale | Circa 60% Ricordare e Comprendere, 40% Applicare; `livello` 1-2; scenari brevi con un solo vincolo; lezioni più ampie; prova finale su Applicare e Analizzare |
+| Operativo (predefinito) | Circa 30% Ricordare e Comprendere, 50% Applicare, 20% Analizzare; `livello` 1-3; una variante per metà delle applicative |
+| Avanzato | Al massimo 15% Ricordare e Comprendere, il resto Applicare, Analizzare e Valutare; `livello` 2-3; scenari con più vincoli e dati superflui; più domande `aperta`; distrattori corretti in altri contesti; lezioni ridotte a richiami |
 
 Dal ritmo e dal tempo ai parametri (circa 1 minuto e mezzo per domanda a scelta, 3 per una aperta, 1 minuto per scheda di lezione):
 
@@ -38,6 +47,7 @@ Scadenza: con meno di 7 giorni usa `giorniConsolidamento: 2` e avvisa che il rip
 Dopo il primo tempo non fare altre domande di formato: mostra una scheda breve con i valori proposti e chiedi di confermarla o correggerla.
 
     Formato: 10 minuti al giorno per circa 2 settimane
+    Complessità: operativa (soprattutto casi da applicare)
     Struttura: 4 capitoli, 6 domande ciascuno, prova finale di 5
     Lezioni: prima delle domande
     Per avanzare: 80% di risposte valide; consolidato dopo 2 giorni diversi

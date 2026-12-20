@@ -28,7 +28,7 @@ Copia questa checklist nella risposta e spuntala man mano:
 
 ### 1. Parametri
 Leggi references/intervista.md e conduci l'intervista in due tempi: accompagnare chi chiede il corso vale più di indovinare.
-- Primo tempo, formato (3 domande a scelta): ritmo (poco ogni giorno, un'unica sessione, un'unica sessione con richiami), tempo per sessione ed eventuale scadenza, destinatari. Poi mostra la scheda di progetto con i valori proposti e falla confermare.
+- Primo tempo, formato (4 domande a scelta): ritmo (poco ogni giorno, un'unica sessione, un'unica sessione con richiami), tempo per sessione ed eventuale scadenza, destinatari, complessità (essenziale, operativa, avanzata). Poi mostra la scheda di progetto con i valori proposti e falla confermare.
 - Secondo tempo, contenuto (massimo 4 domande): tre situazioni reali in cui la persona dovrà decidere, errori tipici, perimetro e fonti, livello di partenza.
 Chiedi solo ciò che cambia un parametro e che non ricavi già dalla richiesta o dai file. Prima di scrivere le domande fai approvare il sommario (missione, capitoli, obiettivi, misconcezioni).
 Se l'utente vuole procedere subito usa i valori predefiniti: livello intermedio, 4 capitoli, 3 obiettivi e 6 domande per capitolo, una variante per almeno metà delle domande applicative, prova finale di 5 domande, soglia 80%, padronanza su più giorni, gioco attivo, sblocco progressivo attivo.

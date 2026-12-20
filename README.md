@@ -6,7 +6,7 @@ La skill si chiama `corso-autovalutazione` e sta nella cartella omonima.
 
 ## Che cosa fa
 
-- **Intervista iniziale (wizard)**: tre domande sul formato (poco ogni giorno, sessione unica, sessione unica con richiami), una scheda di progetto da confermare, poi fino a quattro domande sul contenuto.
+- **Intervista iniziale (wizard)**: quattro domande su ritmo, tempo, destinatari e complessità (essenziale, operativa, avanzata), una scheda di progetto da confermare, poi fino a quattro domande sul contenuto.
 - **Corso**: missione, capitoli con obiettivi e misconcezioni, lezioni, domande a scelta singola, a più risposte, a ordinamento e a risposta aperta, varianti, feedback per ogni opzione, prova finale.
 - **Padronanza reale**: per avanzare vale la prima risposta; «consolidato» arriva con risposte corrette in giorni diversi. La sicurezza dichiarata regola i tempi del ripasso.
 - **Controllo di qualità in sei stadi**: validatore, collaudo automatico, revisione cieca, prova con le sole opzioni, critico, verifica delle fonti.
