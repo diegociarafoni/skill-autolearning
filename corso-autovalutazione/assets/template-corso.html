@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corso di autovalutazione</title>
+<meta name="claude:search" content="DESCRIZIONE: sostituisci con 2-4 frasi semplici (meno di 600 caratteri) su che cos'è il corso, che cosa si fa e come si presenta.">
+<style>
+/* Strumento di studio sobrio: un colore d'accento per corso (--accent), neutri freddi, stati semantici separati dall'accento. Colonna unica da 760px, schede. */
+:root{--accent:#1d4e89;
+--bg:#f1f3f2;--card:#fff;--ink:#1b2430;--muted:#55606e;--line:#d0d7dd;--ok:#17694a;--ko:#a8261d;--gold:#855a10;--accent-text:var(--accent);
+--accent-soft:color-mix(in srgb,var(--accent) 10%,var(--card));--ok-soft:color-mix(in srgb,var(--ok) 12%,var(--card));--ko-soft:color-mix(in srgb,var(--ko) 10%,var(--card));--gold-soft:color-mix(in srgb,var(--gold) 14%,var(--card));
+--r:14px;color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--card:#1a212b;--ink:#e7ecf2;--muted:#a7b1be;--line:#36424f;--ok:#62d0a2;--ko:#ff9086;--gold:#e5ba68;--accent-text:color-mix(in srgb,var(--accent) 35%,#fff);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151b;--card:#1a212b;--ink:#e7ecf2;--muted:#a7b1be;--line:#36424f;--ok:#62d0a2;--ko:#ff9086;--gold:#e5ba68;--accent-text:color-mix(in srgb,var(--accent) 35%,#fff);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--accent);color:#fff;padding:1rem 1.2rem}
+header h1{margin:0;font-size:1.25rem;text-wrap:balance}
+header p{margin:.2rem 0 0;opacity:.9;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:1rem}
+h2{font-size:1.15rem;margin:.3rem 0 .5rem;text-wrap:balance}
+h3{font-size:1rem;margin:.6rem 0 .4rem}
+h2:focus,.fb:focus{outline:none}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin:0 0 1rem}
+.card.lock{opacity:.75}
+.card.boss{border:2px solid var(--gold)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--accent-text)}
+.tag{display:inline-block;font-size:.75rem;padding:.1rem .55rem;border-radius:99px;background:var(--accent-soft);color:var(--accent-text);margin:0 .3rem .2rem 0}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.tag.okt{background:var(--ok-soft);color:var(--ok)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.7rem 1rem;background:var(--accent);color:#fff;min-height:44px}
+button:disabled{opacity:.45;cursor:default}
+button.sec{background:var(--line);color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);margin:.4rem 0}
+.opt[aria-pressed="true"],.sec[aria-pressed="true"]{border-color:var(--accent-text);box-shadow:inset 0 0 0 2px var(--accent-text)}
+.opt:disabled{opacity:1}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+.st{display:block;font-size:.8rem;font-weight:700;margin-top:.2rem}
+.opt.ok .st{color:var(--ok)}
+.opt.ko .st{color:var(--ko)}
+.num{font-weight:700;margin-right:.4rem}
+.num:empty{display:none}
+.fb{border-left:4px solid var(--accent-text);padding:.6rem .8rem;background:var(--accent-soft);margin-top:.8rem;border-radius:6px}
+.win{border-left:4px solid var(--gold);padding:.6rem .8rem;background:var(--gold-soft);margin-top:.8rem;border-radius:6px}
+.ctx{background:var(--accent-soft);border-radius:8px;padding:.6rem .8rem;margin:.6rem 0;white-space:pre-line}
+pre.ctx{white-space:pre-wrap;overflow-x:auto;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.muted{color:var(--muted);font-size:.9rem}
+.pass{color:var(--ok);font-weight:700}
+.fail{color:var(--ko);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center}
+.stats b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.badge{border:1px solid var(--line);border-radius:10px;padding:.5rem;font-size:.85rem}
+.badge.on{border-color:var(--gold);background:var(--gold-soft)}
+.badge.off{opacity:.6}
+textarea,input[type=text]{display:block;width:100%;font:inherit;font-size:1rem;padding:.6rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:.3rem}
+label{display:block;margin-top:.6rem}
+label.crit{display:flex;gap:.5rem;align-items:flex-start;padding:.35rem 0}
+label.crit input{width:1.25rem;height:1.25rem;margin-top:.15rem;flex:none}
+details{margin-top:.6rem}
+summary{cursor:pointer;min-height:28px;font-weight:600}
+a{color:var(--accent-text)}
+.io{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1 id="t"></h1><p id="st"></p></header>
+<main id="app"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script>
+/* === DATI DEL CORSO: Claude sostituisce solo questo oggetto (schema completo in references/schema-dati.md) === */
+const CORSO = {
+  id: "esempio-interesse",   // identificativo stabile: è la chiave dei progressi salvati, non cambiarlo dopo la pubblicazione
+  titolo: "Titolo del corso",
+  sottotitolo: "Pubblico e livello",
+  missione: "Chi sei nella storia, quale problema devi risolvere e che cosa c'è in gioco (massimo 3 frasi).",
+  soglia: 0.8,
+  gioco: true,               // false: nasconde punti, livelli, serie e badge
+  sbloccoProgressivo: true,  // false: tutti i capitoli subito accessibili
+  teoriaPrima: false,        // false: lezione dopo il primo tentativo (effetto pre-test); true: lezione prima delle domande
+  padronanza: "giorni",      // "giorni": per avanzare vale la prima risposta, non la ripetizione nello stesso giorno; "sessione": vale anche il recupero immediato
+  pensaPrima: true,          // nelle domande semplici le opzioni compaiono dopo aver pensato alla risposta
+  sessione: 5,               // domande della sessione di oggi
+  provenienza: { generatoCon: "Claude", data: "2026-01-31", controlli: ["validatore", "collaudo", "revisione cieca", "verifica delle fonti"], revisioneUmana: "", fontiVerificateIl: "2026-01-31", validitaMesi: 12 },
+  moduli: [
+    { id: "m1", titolo: "Capitolo 1", capitolo: "Che cosa succede in questo passo della missione.",
+      obiettivi: ["Calcolare il montante in regime di interesse composto", "Distinguere interesse semplice e composto"],
+      misconcezioni: { semplice: "Applicare il tasso sempre al capitale iniziale, come nell'interesse semplice", periodo: "Contare un solo periodo invece di tutti quelli indicati" },
+      teoria: [
+        { titolo: "Il principio", testo: ["Nell'interesse composto gli interessi di ogni periodo si aggiungono al capitale e fruttano a loro volta: il montante è C x (1 + i)^n."], esempio: "1.000 euro al 10% per 2 anni: 1.000 x 1,1 x 1,1 = 1.210 euro." },
+        { titolo: "L'errore tipico", testo: ["Applicare il tasso sempre al capitale iniziale dà l'interesse semplice: funziona solo per un periodo."] }
+      ],
+      domande: [
+        { id: "m1q1", bloom: "Applicare", livello: 2, obiettivo: 0,
+          testo: "Investi 1.000 euro al 10% annuo composto per 2 anni. Quanto avrai alla fine?",
+          opzioni: ["1.100 euro", "1.200 euro", "1.210 euro"], corretta: 2, ordineFisso: true,
+          misc: ["periodo", "semplice", null],
+          indizio: "Chiediti su quale somma si calcola l'interesse del secondo anno.",
+          feedback: ["Hai considerato un solo anno: il periodo è di 2 anni.", "Questo è l'interesse semplice: hai applicato il 10% sempre al capitale iniziale.", "Corretto: 1.000 x 1,1 x 1,1 = 1.210; il secondo anno l'interesse matura anche sugli interessi del primo."],
+          spiegazione: "Nell'interesse composto il montante è C x (1 + i)^n.",
+          fonte: "Fonte verificabile, con la sezione", link: "",
+          varianti: [
+            { testo: "Investi 2.000 euro al 5% annuo composto per 2 anni. Quanto avrai alla fine?",
+              opzioni: ["2.100 euro", "2.200 euro", "2.205 euro"], corretta: 2,
+              feedback: ["Hai considerato un solo anno: il periodo è di 2 anni.", "Questo è l'interesse semplice: 5% del capitale iniziale per due volte.", "Corretto: 2.000 x 1,05 x 1,05 = 2.205."] }
+          ] },
+        { id: "m1q2", tipo: "multipla", bloom: "Comprendere", livello: 1, obiettivo: 1,
+          testo: "Quali affermazioni valgono per l'interesse composto?",
+          opzioni: ["Gli interessi maturati producono a loro volta interessi", "Il montante cresce della stessa somma ogni anno", "A parità di tasso e durata superiore a un anno rende più dell'interesse semplice", "Il tasso si applica sempre al solo capitale iniziale"], corrette: [0, 2],
+          indizio: "Confronta che cosa succede al capitale di partenza del secondo periodo nei due regimi.",
+          feedback: ["È la definizione stessa di capitalizzazione composta.", "È la caratteristica dell'interesse semplice: nel composto la crescita aumenta ogni anno.", "Dal secondo periodo gli interessi sugli interessi fanno la differenza.", "È la regola dell'interesse semplice."],
+          spiegazione: "Composto: la base di calcolo cresce a ogni periodo. Semplice: la base resta il capitale iniziale.",
+          fonte: "Fonte verificabile, con la sezione", link: "" },
+        { id: "m1q3", tipo: "ordina", bloom: "Applicare", livello: 2, obiettivo: 0,
+          testo: "Metti in ordine i passi per calcolare un montante composto.",
+          passi: ["Individua capitale, tasso e numero di periodi", "Calcola il fattore (1 + i)", "Eleva il fattore al numero di periodi", "Moltiplica il capitale per il risultato"],
+          indizio: "Parti dai dati e arriva al prodotto finale.",
+          spiegazione: "Prima i dati, poi il fattore di capitalizzazione, infine il prodotto con il capitale.",
+          fonte: "Fonte verificabile, con la sezione", link: "" },
+        { id: "m1q4", tipo: "aperta", bloom: "Analizzare", livello: 3, obiettivo: 1,
+          testo: "Un collega sostiene che su 10 anni interesse semplice e composto diano quasi lo stesso risultato. Spiega in due o tre frasi perché non è così.",
+          modello: "Nel composto gli interessi si sommano al capitale e producono altri interessi, quindi la differenza con il semplice cresce a ogni periodo. Su 10 anni al 5%, 1.000 euro diventano 1.500 con il semplice e circa 1.629 con il composto.",
+          criteri: ["Dice che nel composto gli interessi producono altri interessi", "Dice che la differenza aumenta con il numero di periodi", "Porta un esempio numerico o un ordine di grandezza corretto"],
+          spiegazione: "La distanza tra i due regimi cresce con la durata: è l'effetto della capitalizzazione.",
+          fonte: "Fonte verificabile, con la sezione", link: "" },
+        { id: "m1q5", bloom: "Ricordare", livello: 1, obiettivo: 1,
+          testo: "Come si chiama il regime in cui gli interessi maturati producono a loro volta interessi?",
+          opzioni: ["Capitalizzazione composta", "Capitalizzazione semplice", "Sconto commerciale"], corretta: 0,
+          misc: [null, "semplice", null],
+          feedback: ["Corretto: è la capitalizzazione composta.", "Nella capitalizzazione semplice gli interessi non si sommano al capitale.", "Lo sconto commerciale riguarda l'anticipo di una somma futura, non la crescita di un capitale."],
+          spiegazione: "Composta: interessi sugli interessi. Semplice: interessi solo sul capitale iniziale.",
+          fonte: "Fonte verificabile, con la sezione", link: "" }
+      ] }
+  ],
+  provaFinale: { id: "finale", titolo: "Prova finale", capitolo: "Lo scenario più difficile della missione.",
+    obiettivi: ["Integrare i capitoli in un caso complesso"],
+    domande: [
+      { id: "fq1", bloom: "Valutare", livello: 3, capitoli: ["m1"],
+        testo: "Scenario complesso: quale decisione è la migliore e perché?",
+        opzioni: ["Decisione corretta con motivazione", "Decisione sensata in un altro scenario", "Decisione che trascura un vincolo dello scenario"], corretta: 0,
+        feedback: ["Perché è la migliore in questo scenario", "In quale scenario sarebbe giusta e perché qui non lo è", "Quale vincolo trascura"],
+        spiegazione: "Principio che integra i capitoli",
+        fonte: "Fonte verificabile, con la sezione", link: "" }
+    ] }
+};
+/* === LOGICA: non modificare === */
+const C = CORSO, VERSIONE = "2.0";
+const INT = [1, 1, 3, 7, 14, 30, 60];
+const XP = { corretta: 10, calibrata: 5, dubbio: 2, ripasso: 10, indizio: 5, moltFinale: 2 };
+const LIVELLI = [[0, "Apprendista"], [100, "Esploratore"], [250, "Praticante"], [500, "Esperto"], [900, "Maestro"]];
+const ALTI = ["Analizzare", "Valutare", "Creare"];
+const NSESS = C.sessione || 5, GC = C.giorniConsolidamento || 2, GIORNI = C.padronanza !== "sessione";
+const CHIAVE = "corso:" + (C.id || C.titolo);
+const DOC = "corso-" + String(C.id || C.titolo).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+const REGOLE_TUTOR = "Sei il mio tutor per questo corso. Regole: 1) prima chiedimi di riprovare o di motivare, poi aiutami; 2) dai indizi graduati, uno per volta: richiamo del principio, poi domanda guida sul punto critico, poi esempio analogo; 3) non darmi la soluzione completa prima di due miei tentativi e, se la dai, chiedimi subito di rispiegarla con parole mie; 4) dopo una mia risposta corretta chiedimi perché una delle alternative è sbagliata; 5) chiudi ogni misconcezione con una domanda di trasferimento in un contesto nuovo; 6) niente elogi generici: commenta il mio ragionamento; 7) chiedimi quanto sono sicuro prima di confermare. Usa i campi «riferimento» solo per costruire gli indizi, senza citarli. Parti dagli errori commessi con sicurezza, poi dalle misconcezioni ricorrenti, poi dalle risposte fragili. Alla fine proponi un ripasso con domande nuove sugli stessi obiettivi.";
+const BADGE = [
+  { id: "primo", nome: "Primo passo", desc: "Prima risposta data", test: () => Object.keys(P.risposte).length >= 1 },
+  { id: "calibrato", nome: "Ben calibrato", desc: "10 risposte con sicurezza coerente con l'esito", test: () => P.stat.calibrate >= 10 },
+  { id: "misconcezioni", nome: "Caccia alle misconcezioni", desc: "3 errori fatti con sicurezza poi corretti in un altro giorno", test: () => P.stat.misconcezioni >= 3 },
+  { id: "memoria", nome: "Memoria lunga", desc: "5 risposte corrette ritrovate a distanza di giorni", test: () => P.stat.ripassi >= 5 },
+  { id: "parole", nome: "Parole tue", desc: "5 risposte, motivazioni o riflessioni scritte di tuo pugno", test: () => P.stat.scritte >= 5 },
+  { id: "costanza", nome: "Costanza", desc: "Serie di 7 giorni di studio", test: () => serie() >= 7 },
+  { id: "capitolo", nome: "Primo capitolo", desc: "Un capitolo superato", test: () => mods().some(m => !m.finale && superato(m)) },
+  { id: "duratura", nome: "Padronanza duratura", desc: "Un capitolo consolidato con risposte corrette in giorni diversi", test: () => mods().some(m => !m.finale && consolidato(m)) },
+  { id: "missione", nome: "Missione compiuta", desc: "Prova finale superata", test: () => mods().some(m => m.finale && superato(m)) }
+];
+function nuovoP() { return { v: 2, risposte: {}, xp: 0, giorni: [], badge: [], stat: { calibrate: 0, misconcezioni: 0, ripassi: 0, scritte: 0 }, cal: { s: [0, 0], d: [0, 0] }, saltati: {}, lette: {}, note: [], piano: "", nome: "", agg: 0 }; }
+let P = nuovoP(), ARCH = "memoria", AI = null, NET = null, TIMER = null, AVVIATO = false;
+const S = { vista: "home", tipo: null, coda: [], i: 0, scelta: null, conf: null, hint: false, modulo: null, ingresso: null, esiti: [], fase: null, nota: "", lez: null, dialogo: null, criteriOk: 0 };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = x => Math.round(x * 100);
+const fmt = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const oggi = () => fmt(new Date());
+const piu = (g, n) => { const d = new Date(g + "T12:00:00"); d.setDate(d.getDate() + n); return fmt(d); };
+const piuMesi = (g, n) => { const d = new Date(g + "T12:00:00"); d.setMonth(d.getMonth() + n); return fmt(d); };
+const data = g => String(g).split("-").reverse().join("/");
+const mescola = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const seme = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const sfasa = (id, box) => box < 3 ? 0 : (seme(id + box) % (box < 4 ? 3 : 5)) - (box < 4 ? 1 : 2);
+const di = t => { const l = $("#live"); if (l) l.textContent = t; };
+
+/* --- Dati del corso e stato di padronanza --- */
+function mods() { return C.moduli.concat(C.provaFinale ? [Object.assign({}, C.provaFinale, { finale: true })] : []); }
+const MISC = Object.assign({}, ...mods().map(m => m.misconcezioni || {}));
+function tipo(q) { return q.tipo || "scelta"; }
+function nForme(d) { return 1 + (d.varianti || []).length; }
+function forma(d, f) { return f > 0 && f < nForme(d) ? Object.assign({}, d, d.varianti[f - 1]) : d; }
+function idDi(m) { return m.domande.map(d => d.id); }
+function valida(id) { const r = P.risposte[id]; return !!r && (GIORNI ? !!r.val : !!r.ok); }
+function punteggio(ids) { const ok = ids.filter(valida).length; return { ok, tot: ids.length, p: ids.length ? ok / ids.length : 0 }; }
+function superato(m) { return !!P.saltati[m.id] || punteggio(idDi(m)).p >= C.soglia; }
+function consolidato(m) { const ids = idDi(m); return ids.filter(id => valida(id) && (P.risposte[id].gk || 0) >= GC).length / ids.length >= C.soglia; }
+function sbloccato(m) {
+  if (!C.sbloccoProgressivo) return true;
+  const L = mods(), k = L.findIndex(x => x.id === m.id);
+  if (m.finale) return C.moduli.every(superato);
+  return k === 0 || superato(L[k - 1]);
+}
+function banca() { return mods().filter(sbloccato).flatMap(m => m.domande.map(d => ({ d, m }))); }
+function scaduta(d) { const r = P.risposte[d.id]; return !!r && (r.scad || "") <= oggi(); }
+function formaNuova(d) { const r = P.risposte[d.id], n = nForme(d); return n > 1 && !(r.vg === oggi() && (r.vf || []).includes(((r.f || 0) + 1) % n)); }
+function daRecuperare(d) { const r = P.risposte[d.id]; return !!r && !valida(d.id) && (!GIORNI || scaduta(d) || formaNuova(d)); }
+function statoOb(m, i) {
+  const qs = m.domande.filter(d => d.obiettivo === i);
+  if (!qs.length || !qs.some(d => P.risposte[d.id])) return "";
+  const v = qs.filter(d => valida(d.id)).length;
+  return v === qs.length ? "raggiunto" : `${v} su ${qs.length}`;
+}
+function livello(xp) { let k = 0; LIVELLI.forEach((l, i) => { if (xp >= l[0]) k = i; }); const next = LIVELLI[k + 1]; return { nome: LIVELLI[k][1], n: k + 1, prossimo: next ? next[0] : null, base: LIVELLI[k][0] }; }
+function serie() {
+  const g = new Set(P.giorni); if (!g.size) return 0;
+  const d = new Date(); if (!g.has(fmt(d))) d.setDate(d.getDate() - 1);
+  let n = 0, jolly = 1, mancato = false;
+  for (let k = 0; k < 800; k++) {
+    if (g.has(fmt(d))) { n++; mancato = false; if (n % 7 === 0) jolly = 1; }
+    else if (n > 0 && jolly > 0 && !mancato) { jolly--; mancato = true; }
+    else break;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+function obsoleto() { const p = C.provenienza, rif = p && (p.fontiVerificateIl || p.data); return !!rif && oggi() > piuMesi(rif, p.validitaMesi || 12); }
+function miscAttive() {
+  const M = {};
+  for (const m of mods()) for (const d of m.domande) {
+    const r = P.risposte[d.id]; if (!r || r.ok || typeof r.sc !== "number") continue;
+    const id = (forma(d, r.f || 0).misc || [])[r.sc]; if (id && MISC[id]) M[id] = (M[id] || 0) + 1;
+  }
+  return Object.entries(M).sort((a, b) => b[1] - a[1]);
+}
+
+/* --- Sessioni --- */
+function voce(d, m, ripresa, forzata) {
+  const r = P.risposte[d.id], n = nForme(d), f = forzata >= 0 && forzata < n ? forzata : r && n > 1 ? ((r.f || 0) + 1) % n : 0, q = forma(d, f);
+  const el = tipo(q) === "ordina" ? q.passi : tipo(q) === "aperta" ? [] : q.opzioni, base = el.map((_, k) => k);
+  let ord = q.ordineFisso && tipo(q) !== "ordina" ? base : mescola(base);
+  if (tipo(q) === "ordina" && el.length > 1) while (ord.every((k, i) => k === i)) ord = mescola(base);
+  return { d, m, f, q, ord, ripresa: !!ripresa };
+}
+function codaOggi() {
+  const B = banca(), dov = B.filter(x => scaduta(x.d));
+  const err = mescola(dov.filter(x => !valida(x.d.id))).sort((a, b) => (P.risposte[b.d.id].erroreSicuro ? 1 : 0) - (P.risposte[a.d.id].erroreSicuro ? 1 : 0));
+  const rip = mescola(dov.filter(x => valida(x.d.id))); let nuove = B.filter(x => !P.risposte[x.d.id]);
+  if (C.teoriaPrima && nuove.length) nuove = nuove.filter(x => x.m.id === nuove[0].m.id);   // un capitolo nuovo per volta: prima la sua lezione
+  return { err, rip, nuove, coda: err.concat(rip, nuove).slice(0, NSESS) };
+}
+function provaIngresso(m) {
+  const alte = m.domande.filter(d => d.bloom !== "Ricordare" && d.bloom !== "Comprendere"), base = alte.length >= 3 ? alte : m.domande;
+  return [...base].sort((a, b) => b.livello - a.livello).slice(0, 4);
+}
+function avvia(t, id) {
+  const B = banca(), m = id && mods().find(x => x.id === id); let q;
+  if (t === "oggi") q = codaOggi().coda;
+  else if (t === "misto") q = mescola(B.filter(x => P.risposte[x.d.id])).slice(0, Math.max(10, NSESS * 2));   // ripasso: solo domande già incontrate, capitoli mescolati
+  else if (t === "errori") q = mescola(B.filter(x => daRecuperare(x.d) && (!id || x.m.id === id)));
+  else if (t === "ingresso") q = provaIngresso(m).map(d => ({ d, m }));
+  else { const tutte = m.domande.map(d => ({ d, m })), nuove = tutte.filter(x => !P.risposte[x.d.id]); q = nuove.length && nuove.length < tutte.length ? nuove : tutte; }
+  if (!q.length) return vuota();
+  Object.assign(S, { tipo: t, coda: q.map(x => voce(x.d, x.m)), i: 0, modulo: t === "modulo" ? id : null, ingresso: t === "ingresso" ? id : null, esiti: [], lez: null, visteLez: {} });
+  domanda();
+}
+function fine() {
+  const m = S.modulo && mods().find(x => x.id === S.modulo);
+  if (S.ingresso) return esitoIngresso();
+  if (m && m.teoria && !C.teoriaPrima && !P.lette[m.id]) return lezione(m.id, 0, "dopo");
+  riepilogo();
+}
+
+/* --- Viste --- */
+function mostra(html, vista) {
+  app.innerHTML = html; S.vista = vista;
+  if (AVVIATO) { try { window.scrollTo(0, 0); } catch (e) {} const h = $("#vt"); if (h) h.focus(); }
+  AVVIATO = true;
+}
+function statoArch() { return NET && NET.ok !== false ? "sincronizzati con il tuo account Claude" : ARCH === "dispositivo" ? "salvati su questo dispositivo" : "non salvabili su questo dispositivo: esportali prima di chiudere"; }
+function cruscotto() {
+  if (!C.gioco) return "";
+  const lv = livello(P.xp), prog = lv.prossimo ? (P.xp - lv.base) / (lv.prossimo - lv.base) : 1;
+  return `<div class="card"><div class="stats"><div><b>${P.xp}</b><span class="muted">punti</span></div><div><b>${esc(lv.nome)}</b><span class="muted">livello ${lv.n}</span></div><div><b>${serie()}</b><span class="muted">giorni di serie</span></div></div>
+  <div class="bar" style="margin-top:.6rem"><span style="width:${pct(prog)}%"></span></div><p class="muted">${lv.prossimo ? `${lv.prossimo - P.xp} punti al livello successivo` : "Livello massimo raggiunto"} · un giorno saltato non interrompe la serie</p></div>`;
+}
+function home() {
+  Object.assign(S, { tipo: null, lez: null });
+  const L = mods(), g = punteggio(C.moduli.flatMap(idDi)), co = codaOggi(), nRip = Math.min(co.err.length + co.rip.length, co.coda.length), nNuove = co.coda.length - nRip;
+  const primoChiuso = L.find(m => !sbloccato(m) && !m.finale), p = C.provenienza;
+  let h = `<div class="card"><h2 id="vt" tabindex="-1">La missione</h2><p>${esc(C.missione)}</p>
+  <div class="bar"><span style="width:${pct(g.p)}%"></span></div>
+  <p class="muted">Risposte valide: ${g.ok} su ${g.tot} · soglia per avanzare ${pct(C.soglia)}%${GIORNI ? " · vale la prima risposta, non la ripetizione nello stesso giorno" : ""}</p>
+  <div class="row"><button data-a="oggi">Sessione di oggi${co.coda.length ? ` (${co.coda.length} ${co.coda.length === 1 ? "domanda" : "domande"})` : ""}</button></div>
+  <p class="muted">${co.coda.length ? `Oggi: ${[nRip ? nRip + " da ripassare" : "", nNuove ? nNuove + " nuove" : ""].filter(Boolean).join(", ")}.${C.teoriaPrima && nNuove && co.nuove[0].m.teoria && !P.lette[co.nuove[0].m.id] ? " Prima delle domande nuove trovi la lezione del capitolo." : ""}` : "Oggi sei in pari: nessuna domanda in scadenza né nuova."}${P.piano ? ` Il tuo piano: domani, dopo ${esc(P.piano)}.` : ""}</p>
+  ${obsoleto() ? `<p class="win">${p.fontiVerificateIl ? `Le fonti di questo corso sono state verificate il ${data(p.fontiVerificateIl)}` : `Questo corso è stato prodotto il ${data(p.data)}`}: alcune informazioni potrebbero essere superate. Chiedi a Claude di aggiornare il corso.</p>` : ""}</div>` + cruscotto();
+  L.forEach(m => {
+    const s = punteggio(idDi(m)), aperto = sbloccato(m), ok = superato(m), fatte = m.domande.filter(d => P.risposte[d.id]).length;
+    const rec = m.domande.filter(daRecuperare).length, att = m.domande.filter(d => P.risposte[d.id] && !valida(d.id)).length - rec, mid = esc(m.id);
+    const tags = (m.finale ? '<span class="tag gold">Prova finale</span>' : "") + (ok ? `<span class="tag okt">${P.saltati[m.id] && s.p < C.soglia ? "Superato con la prova d'ingresso" : "Superato"}</span>` : "") + (fatte && consolidato(m) ? '<span class="tag okt">Consolidato</span>' : "");
+    const ob = m.obiettivi.map((o, i) => { const st = statoOb(m, i); return `<li>${esc(o)}${st ? ` <span class="muted">· ${st}</span>` : ""}</li>`; }).join("");
+    let az;
+    if (aperto) {
+      const princ = !fatte ? `<button data-a="modulo" data-id="${mid}">Inizia</button>` : fatte < m.domande.length ? `<button data-a="modulo" data-id="${mid}">Riprendi</button>` : rec ? `<button data-a="recupera" data-id="${mid}">Recupera gli errori (${rec})</button>` : `<button class="sec" data-a="modulo" data-id="${mid}">Ripeti il capitolo</button>`;
+      const lez = m.teoria && (C.teoriaPrima || fatte) ? `<button class="sec" data-a="lezione" data-id="${mid}">${schede(m).length > 1 ? "Lezione" : "Scheda di teoria"}</button>` : "";
+      az = `<div class="row">${princ}${lez}</div>${att > 0 ? `<p class="muted">${att === 1 ? "Una risposta è" : att + " risposte sono"} da confermare da domani: per avanzare conta il ricordo a distanza.</p>` : ""}`;
+    } else {
+      az = `<p class="muted">Bloccato: ${m.finale ? "supera tutti i capitoli" : "supera il capitolo precedente"} con almeno il ${pct(C.soglia)}%.</p>${m === primoChiuso && m.domande.length >= 3 ? `<div class="row"><button class="sec" data-a="ingresso" data-id="${mid}">Conosco già l'argomento: prova d'ingresso</button></div>` : ""}`;
+    }
+    h += `<div class="card ${aperto ? "" : "lock"} ${m.finale ? "boss" : ""}">${tags ? `<p>${tags}</p>` : ""}<h2>${esc(m.titolo)}</h2><p>${esc(m.capitolo || "")}</p><ul>${ob}</ul><p class="muted">${s.ok} su ${s.tot} risposte valide (${pct(s.p)}%)</p>${az}</div>`;
+  });
+  const err = banca().filter(x => daRecuperare(x.d)).length;
+  h += `<div class="row">${Object.keys(P.risposte).length > 1 ? '<button class="sec" data-a="misto">Ripasso misto</button>' : ""}${err ? `<button class="sec" data-a="errori">Recupera gli errori (${err})</button>` : ""}<button class="sec" data-a="risultati">Risultati e strumenti</button>${C.glossario && C.glossario.length ? '<button class="sec" data-a="glossario">Glossario</button>' : ""}</div>`;
+  if (C.squadra) h += `<div class="card" style="margin-top:1rem"><h2>La squadra</h2><div id="sqb"><p class="muted">Compare quando la pagina è condivisa con i colleghi e almeno una persona ha risposto a una domanda. Nome e avanzamento sono visibili a chi può aprire la pagina.</p></div></div>`;
+  h += `<p class="muted">Progressi ${statoArch()}.${p ? ` Contenuti prodotti con AI${p.fontiVerificateIl ? ` e controllati${p.fontiACampione ? " a campione" : ""} sulle fonti il ${data(p.fontiVerificateIl)}` : ""}: i dettagli sono in «Risultati e strumenti».` : ""}</p>`;
+  mostra(h, "home");
+  if (C.squadra) squadra();
+}
+function vuota() { mostra(`<div class="card"><h2 id="vt" tabindex="-1">Tutto in pari</h2><p>Non ci sono domande da proporre adesso. Torna domani: il ripasso a distanza rafforza la memoria più di una ripetizione immediata.</p><div class="row"><button data-a="home">Torna alla missione</button></div></div>`, "vuota"); }
+function schede(m) { const T = [].concat(m.teoria || []); return T.every(x => typeof x === "string") ? [{ testo: T }] : T.map(x => typeof x === "string" ? { testo: [x] } : x); }
+function lezione(id, i, fase) {
+  const m = mods().find(x => x.id === id), L = schede(m), c = L[i], ult = i === L.length - 1;
+  S.lez = { id, i, fase };
+  const corpoL = (c.titolo ? `<h3>${esc(c.titolo)}</h3>` : "") + [].concat(c.testo || []).map(x => `<p>${esc(x)}</p>`).join("") + (c.punti ? `<ul>${c.punti.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + (c.codice ? `<pre class="ctx">${esc(c.codice)}</pre>` : "") + (c.esempio ? `<p class="ctx"><b>Esempio.</b> ${esc(c.esempio)}</p>` : "");
+  const chiudi = fase === "prima" ? '<button data-a="domande">Vai alle domande</button>' : fase === "dopo" ? '<button data-a="riepilogo">Vedi com\'è andata</button>' : '<button data-a="home">Torna alla missione</button>';
+  mostra(`<div class="card"><p><span class="tag">${L.length > 1 ? `Lezione · scheda ${i + 1} di ${L.length}` : "Scheda di teoria"}</span></p><h2 id="vt" tabindex="-1">${esc(m.titolo)}</h2>${fase === "dopo" && i === 0 ? '<p class="muted">Hai fatto il primo tentativo: ora la teoria si fissa meglio.</p>' : ""}${corpoL}
+  <div class="row">${i > 0 ? '<button class="sec" data-a="lez" data-d="-1">Indietro</button>' : ""}${ult ? chiudi : '<button data-a="lez" data-d="1">Avanti</button>'}${fase === "prima" && !ult ? '<button class="sec" data-a="domande">Salta la lezione</button>' : ""}</div></div>`, "lezione");
+  if (ult && !P.lette[m.id]) { P.lette[m.id] = 1; salva(); }
+}
+function copribile(v) {
+  const q = v.q;
+  if (C.pensaPrima === false || tipo(q) !== "scelta" || v.ripresa || q.coperta === false) return false;
+  return q.coperta === true || (!ALTI.includes(q.bloom) && !/di quest[ei]|seguent|tra quest|quale (opzione|affermazione|frase)/i.test(q.testo));
+}
+function pensa() {
+  return `<div class="fb"><b>Prima pensa alla risposta</b><p class="muted">Recuperarla dalla memoria, anche in modo imperfetto, fissa più del riconoscerla tra le opzioni.</p><label for="pre">La mia risposta in poche parole (facoltativo)</label><textarea id="pre" rows="2"></textarea></div>
+  <div class="row"><button data-a="scopri">Ho in mente una risposta: mostra le opzioni</button><button class="sec" data-a="home">Torna alla missione</button></div>`;
+}
+function corpo(v) {
+  const q = v.q, t = tipo(q); let h;
+  if (t === "aperta") h = `<label for="ris">Scrivi la tua risposta in due o tre frasi, poi confrontala con la risposta modello.</label><textarea id="ris" rows="5"></textarea>`;
+  else {
+    const el = t === "ordina" ? q.passi : q.opzioni, az = { scelta: "scegli", multipla: "spunta", ordina: "ordina" }[t];
+    h = (t === "multipla" ? '<p class="muted">Seleziona tutte le risposte corrette.</p>' : t === "ordina" ? '<p class="muted">Tocca le voci nell\'ordine giusto; tocca di nuovo una voce per toglierla.</p>' : "") +
+      `<div role="group" aria-labelledby="vt">${v.ord.map(k => `<button class="opt" data-a="${az}" data-k="${k}" aria-pressed="false"><span class="num"></span>${esc(el[k])}</button>`).join("")}</div>`;
+  }
+  h += `<p class="muted" id="cl">Quanto sei sicuro/a?</p><div class="row" role="group" aria-labelledby="cl" style="margin-top:0"><button class="sec" id="c1" data-a="conf" data-c="sicuro" aria-pressed="false">Sicuro/a</button><button class="sec" id="c2" data-a="conf" data-c="incerto" aria-pressed="false">Ho dei dubbi</button></div>`;
+  if (t !== "aperta" && (ALTI.includes(q.bloom) || v.m.finale)) h += `<details><summary>Aggiungi la tua motivazione (facoltativo)</summary><label for="mot" class="sr">La tua motivazione</label><textarea id="mot" rows="2" placeholder="Perché questa risposta? Una frase basta."></textarea></details>`;
+  return h + `<div id="hint"></div><div class="row"><button id="ver" data-a="verifica" disabled>${t === "aperta" ? "Confronta con la risposta modello" : "Verifica"}</button>${q.indizio ? `<button class="sec" id="hb" data-a="indizio">Dammi un indizio${C.gioco ? ` (-${XP.indizio} punti)` : ""}</button>` : ""}<button class="sec" data-a="home">Torna alla missione</button></div>`;
+}
+function domanda() {
+  const v = S.coda[S.i]; if (!v) return fine();
+  // Con teoriaPrima la lezione precede la prima domanda nuova del capitolo, anche nella sessione del giorno (una volta per sessione).
+  if (C.teoriaPrima && (S.tipo === "oggi" || S.tipo === "modulo") && v.m.teoria && !P.lette[v.m.id] && !P.risposte[v.d.id] && !v.ripresa && !(S.visteLez || {})[v.m.id]) {
+    S.visteLez = Object.assign({}, S.visteLez, { [v.m.id]: 1 }); return lezione(v.m.id, 0, "prima");
+  }
+  const q = v.q, t = tipo(q), etich = { multipla: "Più risposte corrette", ordina: "Metti in ordine", aperta: "Risposta aperta" }[t];
+  Object.assign(S, { scelta: t === "multipla" || t === "ordina" ? [] : null, conf: null, hint: false, fase: null, nota: "", dialogo: null, criteriOk: 0 });
+  mostra(`<div class="card"><div class="bar"><span style="width:${pct(S.i / S.coda.length)}%"></span></div>
+  <p class="muted">Domanda ${S.i + 1} di ${S.coda.length}${v.ripresa ? " · recupero di un errore" : ""}</p>
+  <p>${v.m.finale ? '<span class="tag gold">Prova finale</span>' : ""}${etich ? `<span class="tag">${etich}</span>` : ""}<span class="tag">${esc(q.bloom)}</span><span class="tag">Difficoltà ${esc(q.livello)}/3</span></p>
+  <h2 id="vt" tabindex="-1">${esc(q.testo)}</h2>${q.contesto ? `<div class="ctx">${esc(q.contesto)}</div>` : ""}
+  <div id="corpo">${copribile(v) ? pensa() : corpo(v)}</div><div id="fb"></div></div>`, "domanda");
+}
+function abilita() {
+  const b = $("#ver"), v = S.coda[S.i]; if (!b || !v) return; const t = tipo(v.q);
+  const pronta = t === "scelta" ? S.scelta !== null : t === "multipla" ? S.scelta.length > 0 : t === "ordina" ? S.scelta.length === v.q.passi.length : ($("#ris") ? $("#ris").value.trim().length >= 15 : false);
+  b.disabled = !pronta || S.conf === null;
+}
+
+/* --- Verifica, punti e ripasso dilazionato --- */
+function registra(v, ok, sc) {
+  const d = v.d, id = d.id, prev = P.risposte[id], g = oggi();
+  const lvPrima = livello(P.xp).n, aperti = mods().filter(sbloccato).length;
+  const pulita = !(prev && prev.vg === g && (prev.vf || []).includes(v.f));
+  const primaOggi = !prev || prev.xpGiorno !== g, ripasso = !!prev && prev.ultima !== g, sicura = S.conf === "sicuro" && !S.hint;
+  let xp = 0; const motivi = [];
+  if (primaOggi) {
+    if (ok) {
+      xp += XP.corretta; motivi.push("risposta corretta");
+      if (S.hint) { xp -= XP.indizio; motivi.push("indizio usato"); } else if (S.conf === "sicuro") { xp += XP.calibrata; motivi.push("sicurezza ben calibrata"); }
+      if (ripasso && prev.ok) { xp += XP.ripasso; motivi.push("ricordo a distanza di giorni"); P.stat.ripassi++; }
+      if (ripasso && prev.erroreSicuro) P.stat.misconcezioni++;
+    } else if (S.conf === "incerto") { xp += XP.dubbio; motivi.push("dubbio riconosciuto"); }
+    if (v.m.finale) xp *= XP.moltFinale;
+  }
+  if (pulita) { const c = P.cal[S.conf === "sicuro" ? "s" : "d"]; c[1]++; if (ok) c[0]++; if ((ok && S.conf === "sicuro") || (!ok && S.conf === "incerto")) P.stat.calibrate++; }
+  if (S.nota) P.stat.scritte++;
+  let box = prev ? prev.box || 0 : 0, gk = prev ? prev.gk || 0 : 0, ug = prev ? prev.ug || "" : "", fac = prev ? prev.fac || 0 : 0, val = prev ? !!prev.val : false, scad;
+  if (!ok) { box = 0; fac = 0; val = false; scad = piu(g, 1); }                                   // errore: torna domani
+  else if (!pulita) scad = val && prev.scad > g ? prev.scad : piu(g, 1);                           // recupero nello stesso giorno: fissa, ma non vale per avanzare
+  else {
+    val = true;
+    if (!sicura) { fac = 0; box = Math.max(box, 1); scad = piu(g, Math.max(1, Math.round(INT[box] / 2))); }                 // corretta con dubbio o indizio: intervallo dimezzato
+    else { box = Math.min(box + (fac >= 1 && ripasso ? 2 : 1), 6); fac++; scad = piu(g, INT[box] + sfasa(id, box)); }       // corretta e sicura: scatola successiva (due se già facile)
+    if (ug !== g) { gk++; ug = g; }
+  }
+  const r = { ok, val, conf: S.conf, indizio: S.hint, sc, f: v.f, tentativi: (prev ? prev.tentativi || 0 : 0) + 1, box, ultima: g, scad, xpGiorno: primaOggi ? g : prev.xpGiorno,
+    erroreSicuro: ok ? (pulita && ripasso ? false : !!(prev && prev.erroreSicuro)) : (S.conf === "sicuro" || !!(prev && prev.erroreSicuro)),
+    gk, ug, fac, vg: g, vf: prev && prev.vg === g ? [...new Set((prev.vf || []).concat(v.f))] : [v.f], t: Date.now() };
+  const nota = S.nota || (prev && prev.nota); if (nota) r.nota = String(nota).slice(0, 400);
+  P.risposte[id] = r; P.xp += xp; if (!P.giorni.includes(g)) P.giorni.push(g); P.giorni = P.giorni.slice(-800);
+  const nuovi = BADGE.filter(b => !P.badge.includes(b.id) && b.test()); nuovi.forEach(b => P.badge.push(b.id));
+  const ripresa = !ok && !v.ripresa && S.tipo !== "ingresso"; if (ripresa) S.coda.push(voce(d, v.m, true));
+  S.esiti.push({ id, ok, ripresa: v.ripresa, conf: S.conf, hint: S.hint, xp });
+  salva();
+  return { xp, motivi, primaOggi, pulita, nuovi, ripresa, lvPrima, lvDopo: livello(P.xp), sbloccati: mods().filter(sbloccato).length > aperti };
+}
+function modello(v) {
+  const q = v.q; S.fase = "auto"; S.nota = $("#ris").value.trim();
+  $$("#ris,#c1,#c2").forEach(x => { x.disabled = true; }); ["#ver", "#hb"].forEach(s => { const x = $(s); if (x) x.remove(); });
+  $("#fb").innerHTML = `<div class="fb" id="fbx" tabindex="-1"><b>Risposta modello</b><p>${esc(q.modello)}</p><p class="muted">Spunta i criteri che la tua risposta soddisfa davvero. Sii severo/a: serve a te.</p>
+  ${q.criteri.map((c, i) => `<label class="crit" for="cr${i}"><input type="checkbox" id="cr${i}"><span>${esc(c)}<span class="muted" id="crn${i}"></span></span></label>`).join("")}
+  <div id="aiv"></div><div class="row"><button data-a="conferma">Conferma l'autovalutazione</button>${AI ? '<button class="sec" data-a="aivaluta">Chiedi una valutazione a Claude</button>' : ""}</div></div>`;
+  $("#fbx").focus();
+}
+function riscontro(v, ok, e) {
+  const q = v.q, t = tipo(q); let h = `<b class="${ok ? "pass" : "fail"}">${ok ? "Corretto" : "Non corretto"}</b>`;
+  if (t === "scelta") {
+    h += `<p>${esc(q.feedback[S.scelta])}</p>`;
+    const mc = MISC[(q.misc || [])[S.scelta]]; if (mc && !ok) h += `<p class="muted">Idea da correggere: ${esc(mc)}</p>`;
+    if (!ok) h += `<p><b>Risposta corretta:</b> ${esc(q.opzioni[q.corretta])}</p>`;
+  } else if (t === "multipla") {
+    const sb = q.opzioni.map((o, k) => ({ o, k, giusta: q.corrette.includes(k), presa: S.scelta.includes(k) })).filter(x => x.giusta !== x.presa);
+    if (sb.length) h += `<ul>${sb.map(x => `<li>${x.giusta ? "Andava selezionata" : "Non andava selezionata"}: ${esc(x.o)}${q.feedback && q.feedback[x.k] ? `<br><span class="muted">${esc(q.feedback[x.k])}</span>` : ""}</li>`).join("")}</ul>`;
+  } else if (t === "ordina") h += `<p><b>Ordine corretto</b></p><ol>${q.passi.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+  else h += `<p><b>Risposta modello.</b> ${esc(q.modello)}</p><p>Criteri che hai spuntato: ${S.criteriOk} su ${q.criteri.length} (per considerarla riuscita ne servono ${Math.ceil(q.criteri.length * 2 / 3)}).</p>`;
+  h += `<p>${esc(q.spiegazione)}</p>`;
+  const n = !ok ? (S.conf === "sicuro" ? "Errore commesso con sicurezza: è il più importante da correggere. " : "") + (e.ripresa ? "Ritrovi la domanda a fine sessione e nei prossimi giorni." : "La ritrovi nei prossimi giorni.")
+    : !e.pulita ? (GIORNI ? "Recupero riuscito. Per avanzare vale la risposta data in un altro giorno: la ritrovi domani." : "Recupero riuscito.")
+    : S.hint ? "Corretta con l'indizio: tornerà presto nel ripasso, senza aiuto." : S.conf === "incerto" ? "Corretta, ma avevi dubbi: tornerà presto nel ripasso." : "";
+  if (n) h += `<p class="muted">${n}</p>`;
+  if (t === "scelta") h += `<details><summary>Le altre opzioni, una per una</summary><ul>${q.opzioni.map((o, k) => k === S.scelta ? "" : `<li><b>${esc(o)}</b><br>${esc(q.feedback[k])}</li>`).join("")}</ul></details>`;
+  return h + `<p class="muted">Fonte: ${/^https:\/\//.test(q.link || "") ? `<a href="${esc(q.link)}" target="_blank" rel="noopener">${esc(q.fonte)}</a>` : esc(q.fonte)}${q.fonteVerificata === false ? " (fonte non ancora verificata)" : ""}</p>`;
+}
+function verifica() {
+  const v = S.coda[S.i], q = v.q, t = tipo(q);
+  if (t === "aperta" && S.fase !== "auto") return modello(v);
+  let ok, sc = null;
+  if (t === "scelta") { ok = S.scelta === q.corretta; sc = S.scelta; }
+  else if (t === "multipla") { ok = S.scelta.length === q.corrette.length && q.corrette.every(k => S.scelta.includes(k)); sc = [...S.scelta].sort((a, b) => a - b); }
+  else if (t === "ordina") ok = S.scelta.length === q.passi.length && S.scelta.every((k, i) => k === i);
+  else { S.criteriOk = $$("#fb input:checked").length; ok = S.criteriOk >= Math.ceil(q.criteri.length * 2 / 3); }
+  const mot = $("#mot"); if (mot && mot.value.trim()) S.nota = mot.value.trim();
+  const e = registra(v, ok, sc);
+  $$(".opt").forEach(b => {
+    const k = +b.dataset.k; let st = ""; b.disabled = true;
+    if (t === "scelta") { if (k === q.corretta) { b.classList.add("ok"); st = "Risposta corretta"; } else if (k === S.scelta) { b.classList.add("ko"); st = "La tua risposta"; } }
+    else if (t === "multipla") { const giusta = q.corrette.includes(k), presa = S.scelta.includes(k); if (giusta) { b.classList.add("ok"); st = presa ? "Corretta, selezionata" : "Corretta, non selezionata"; } else if (presa) { b.classList.add("ko"); st = "Selezionata per errore"; } }
+    else { const giusta = S.scelta.indexOf(k) === k; b.classList.add(giusta ? "ok" : "ko"); st = giusta ? "Posizione giusta" : `Posizione giusta: ${k + 1}`; }
+    if (st) b.insertAdjacentHTML("beforeend", `<span class="st">${st}</span>`);
+  });
+  $$("#c1,#c2,#mot").forEach(x => { x.disabled = true; }); ["#ver", "#hb"].forEach(s => { const x = $(s); if (x) x.remove(); });
+  let premi = "";
+  if (C.gioco) {
+    const righe = [];
+    if (e.xp) righe.push(`+${e.xp} punti (${e.motivi.join(", ")}${v.m.finale ? ", prova finale x2" : ""})`);
+    else if (!e.primaOggi) righe.push("Punti già assegnati oggi per questa domanda.");
+    if (e.lvDopo.n > e.lvPrima) righe.push(`Nuovo livello: <b>${esc(e.lvDopo.nome)}</b>`);
+    e.nuovi.forEach(b => righe.push(`Badge ottenuto: <b>${esc(b.nome)}</b> - ${esc(b.desc)}`));
+    if (righe.length) premi += `<div class="win">${righe.join("<br>")}</div>`;
+  }
+  if (e.sbloccati) premi += `<div class="win">Nuovo capitolo sbloccato: lo trovi nella pagina della missione.</div>`;
+  $("#fb").innerHTML = `<div class="fb" id="fbx" tabindex="-1">${riscontro(v, ok, e)}</div>${premi}<div id="aix"></div><div class="row"><button data-a="avanti">Avanti</button>${AI && !ok && t !== "aperta" ? '<button class="sec" data-a="aispiega">Spiegamelo in un altro modo (tutor AI)</button>' : ""}</div>`;
+  $("#fbx").focus();
+}
+function riepilogo() {
+  const E = S.esiti, prime = E.filter(e => !e.ripresa), ok = prime.filter(e => e.ok).length, xp = E.reduce((a, e) => a + e.xp, 0);
+  const daConf = [...new Set(E.filter(e => !e.ok).map(e => e.id))].filter(id => !valida(id)).length, altre = S.tipo === "oggi" ? codaOggi().coda.length : 0;
+  mostra(`<div class="card"><h2 id="vt" tabindex="-1">Sessione completata</h2><p><b>${ok} su ${prime.length}</b> corrette al primo colpo${C.gioco && xp ? ` · +${xp} punti` : ""}.</p>
+  ${daConf ? `<p>${daConf === 1 ? "Una domanda è da confermare: la ritrovi" : daConf + " domande sono da confermare: le ritrovi"} ${GIORNI ? "da domani nella sessione quotidiana. È il ricordo a distanza di giorni quello che resta." : "in «Recupera gli errori»."}</p>` : ""}
+  <label for="rif">Una cosa che porti via da questa sessione (facoltativo)</label><textarea id="rif" rows="2"></textarea>
+  <label for="pia">Quando farai la prossima sessione? Completa: «Domani, dopo…»</label><input id="pia" type="text" value="${esc(P.piano)}" placeholder="es. il caffè del mattino">
+  <div class="row">${altre ? `<button data-a="oggi">Ancora ${altre} ${altre === 1 ? "domanda" : "domande"}</button>` : ""}<button ${altre ? 'class="sec" ' : ""}data-a="home">Torna alla missione</button><button class="sec" data-a="risultati">Risultati e strumenti</button></div></div>`, "riepilogo");
+}
+function esitoIngresso() {
+  const m = mods().find(x => x.id === S.ingresso), E = S.esiti, pass = E.length > 0 && E.every(e => e.ok && e.conf === "sicuro" && !e.hint);
+  if (pass) { P.saltati[m.id] = oggi(); salva(); }
+  mostra(`<div class="card"><h2 id="vt" tabindex="-1">${pass ? "Capitolo superato con la prova d'ingresso" : "Prova d'ingresso non superata"}</h2><p>${pass ? `Conosci già «${esc(m.titolo)}»: il capitolo successivo è aperto. Le domande di questo capitolo entrano comunque nel ripasso dei prossimi giorni.` : "Per saltare un capitolo servono tutte le risposte corrette, date con sicurezza e senza indizi. Le risposte di oggi restano registrate: il capitolo si apre quando superi il precedente."}</p><div class="row"><button data-a="home">Torna alla missione</button></div></div>`, "ingresso");
+}
+function calibrazione() {
+  const [so, st] = P.cal.s, [dk, dt] = P.cal.d;
+  if (st + dt < 5) return '<p class="muted">Servono almeno 5 risposte per stimare quanto la tua sicurezza corrisponde ai risultati.</p>';
+  const msg = st >= 5 && so / st < 0.8 ? "Tendi a fidarti troppo: quando ti senti sicuro/a, rileggi la domanda e cerca il dettaglio che potrebbe smentirti." : dt >= 5 && dk / dt > 0.75 ? "Sai più di quanto credi: i tuoi dubbi sono spesso infondati." : "La tua sicurezza è un buon indicatore di ciò che sai.";
+  return (st ? `<p>Quando ti dichiari <b>sicuro/a</b> hai ragione nel <b>${pct(so / st)}%</b> dei casi (${so} su ${st}).</p>` : "") + (dt ? `<p>Quando hai <b>dubbi</b> hai ragione nel <b>${pct(dk / dt)}%</b> dei casi (${dk} su ${dt}).</p>` : "") + `<p class="muted">${msg}</p>`;
+}
+function risultati() {
+  const L = mods(), g = punteggio(C.moduli.flatMap(idDi)), sup = g.p >= C.soglia, p = C.provenienza;
+  const perMod = L.map(m => { const s = punteggio(idDi(m)); return `<li>${esc(m.titolo)}: ${s.ok} su ${s.tot} (${pct(s.p)}%)${superato(m) ? " · superato" : ""}${consolidato(m) ? " · consolidato" : ""}</li>`; }).join("");
+  const ob = C.moduli.filter(m => m.domande.some(d => P.risposte[d.id])).map(m => `<p><b>${esc(m.titolo)}</b></p><ul>${m.obiettivi.map((o, i) => { const qs = m.domande.filter(d => d.obiettivo === i), v = qs.filter(d => valida(d.id)).length; return `<li>${esc(o)}: ${qs.length ? `${v} su ${qs.length}${v === qs.length ? " · raggiunto" : qs.some(d => P.risposte[d.id] && !valida(d.id)) ? " · da rivedere" : ""}` : "nessuna domanda collegata"}</li>`; }).join("")}</ul>`).join("");
+  const mi = miscAttive(), err = L.flatMap(m => m.domande.filter(d => P.risposte[d.id] && !P.risposte[d.id].ok));
+  const nonVer = L.flatMap(m => m.domande).filter(d => d.fonteVerificata === false).length, tutti = L.every(superato);
+  const badge = C.gioco ? `<div class="card"><h3>Badge</h3><div class="badges">${BADGE.map(b => `<div class="badge ${P.badge.includes(b.id) ? "on" : "off"}"><b>${esc(b.nome)}</b><br><span class="muted">${esc(b.desc)}</span></div>`).join("")}</div></div>` : "";
+  const att = !C.attestato ? "" : tutti ? `<div class="card"><h3>Attestato di completamento</h3><label for="nm">Nome e cognome</label><input id="nm" type="text" value="${esc(P.nome)}"><div class="row"><button data-a="attestato">Copia il riepilogo</button></div><p class="muted">Il riepilogo contiene nome, data ed esito: puoi inviarlo a chi segue la formazione.</p></div>` : `<div class="card"><h3>Attestato di completamento</h3><p class="muted">Disponibile quando tutti i capitoli${C.provaFinale ? " e la prova finale" : ""} sono superati.</p></div>`;
+  mostra(`<div class="card"><h2 id="vt" tabindex="-1">Risultati</h2><p class="${sup ? "pass" : "fail"}">${pct(g.p)}% di risposte valide sui capitoli · ${sup ? "soglia superata" : "soglia non ancora raggiunta"} (soglia ${pct(C.soglia)}%)</p><ul>${perMod}</ul>
+  <p class="muted">Superato: soglia raggiunta con risposte ${GIORNI ? "date al primo colpo" : "corrette"}. Consolidato: risposte corrette in almeno ${GC} giorni diversi.</p></div>
+  ${ob ? `<div class="card"><h3>Obiettivi</h3>${ob}</div>` : ""}
+  <div class="card"><h3>Sicurezza e risultati</h3>${calibrazione()}</div>
+  ${mi.length ? `<div class="card"><h3>Idee da correggere</h3><ul>${mi.map(([id, n]) => `<li>${esc(MISC[id])}${n > 1 ? ` <span class="muted">· ${n} volte</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+  ${cruscotto()}${badge}
+  <div class="card"><h3>Registro errori</h3>${err.length ? `<ul>${err.map(d => { const r = P.risposte[d.id], q = forma(d, r.f || 0); return `<li><b>${esc(q.testo)}</b>${tipo(q) === "scelta" && typeof r.sc === "number" && q.opzioni[r.sc] ? `<br>La tua risposta: ${esc(q.opzioni[r.sc])}` : ""}<br><span class="muted">${esc(q.spiegazione)}</span></li>`; }).join("")}</ul>` : "<p>Nessun errore aperto.</p>"}</div>
+  ${att}
+  <div class="card"><h3>Strumenti</h3><div class="row" style="margin-top:0"><button data-a="esporta">Copia risultati per Claude</button><button class="sec" data-a="progressi">Esporta progressi</button><button class="sec" data-a="importa">Importa progressi</button></div><div id="exp"></div>
+  <p class="muted">«Copia risultati per Claude» prepara un testo da incollare in chat: Claude lavora sui tuoi errori come tutor. «Esporta» e «Importa» spostano i progressi su un altro dispositivo. Progressi ${statoArch()}.</p>
+  ${p ? `<details><summary>Come è stato prodotto questo corso</summary><p>${esc(p.generatoCon || "Contenuti generati con un assistente AI")}${p.data ? ", " + data(p.data) : ""}. ${p.controlli && p.controlli.length ? "Controlli eseguiti: " + esc(p.controlli.join(", ")) + ". " : ""}${p.revisioneUmana ? "Revisione umana: " + esc(p.revisioneUmana) + ". " : "Nessuna revisione umana dichiarata: se trovi un errore, segnalalo. "}${p.fontiVerificateIl ? "Fonti verificate " + (p.fontiACampione ? "a campione " : "") + "il " + data(p.fontiVerificateIl) + ". " : "Le fonti non sono state riverificate in questa versione. "}${nonVer ? nonVer + " fonti non ancora verificate, segnalate nel riscontro delle domande. " : ""}Motore del corso versione ${VERSIONE}.</p></details>` : ""}</div>
+  <div class="row"><button data-a="home">Torna alla missione</button></div>`, "risultati");
+}
+function glossario() {
+  mostra(`<div class="card"><h2 id="vt" tabindex="-1">Glossario</h2>${C.glossario.map(x => `<details><summary>${esc(x.termine)}</summary><p>${esc(x.definizione)}</p></details>`).join("")}<div class="row"><button data-a="home">Torna alla missione</button></div></div>`, "glossario");
+}
+
+/* --- Esportazione, importazione e salvataggio --- */
+function copia(txt, msg) {
+  const box = ok => { $("#exp").innerHTML = `<p class="muted">${ok ? esc(msg) : "Copia a mano il testo qui sotto."}</p><label class="sr" for="expt">Testo da copiare</label><textarea id="expt" rows="5" readonly>${esc(txt)}</textarea>`; di(ok ? msg : "Testo pronto da copiare."); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => box(true), () => box(false)); else box(false);
+}
+function datiTutor() {
+  const L = mods(), errori = [], fragili = [], scritte = [];
+  for (const m of L) for (const d of m.domande) {
+    const r = P.risposte[d.id]; if (!r) continue;
+    const q = forma(d, r.f || 0), t = tipo(q), base = { id: d.id, capitolo: m.titolo, bloom: d.bloom, domanda: q.testo };
+    if (!r.ok) errori.push(Object.assign(base, { risposta_data: t === "scelta" && typeof r.sc === "number" ? q.opzioni[r.sc] : Array.isArray(r.sc) ? r.sc.map(k => q.opzioni[k]) : undefined, misconcezione: t === "scelta" && typeof r.sc === "number" ? MISC[(q.misc || [])[r.sc]] : undefined, riferimento: q.spiegazione, sicurezza: r.conf, indizio: !!r.indizio, tentativi: r.tentativi, motivazione: r.nota, errore_con_sicurezza: !!r.erroreSicuro }));
+    else if (r.conf === "incerto" || r.indizio || !valida(d.id)) fragili.push(Object.assign(base, { motivo: !valida(d.id) ? "recuperata, da confermare" : r.indizio ? "corretta con indizio" : "corretta con dubbio" }));
+    if (r.nota && r.ok) scritte.push({ id: d.id, domanda: q.testo, testo: r.nota });
+  }
+  errori.sort((a, b) => (b.errore_con_sicurezza ? 1 : 0) - (a.errore_con_sicurezza ? 1 : 0));
+  return { corso: C.titolo, motore: VERSIONE, data: oggi(), soglia: C.soglia,
+    capitoli: L.map(m => ({ id: m.id, titolo: m.titolo, valide: punteggio(idDi(m)).ok, domande: m.domande.length, superato: superato(m), consolidato: consolidato(m), obiettivi: m.finale ? undefined : m.obiettivi.map((o, i) => { const qs = m.domande.filter(d => d.obiettivo === i); return { obiettivo: o, valide: qs.filter(d => valida(d.id)).length, domande: qs.length }; }) })),
+    calibrazione: { sicuro: P.cal.s, dubbio: P.cal.d }, misconcezioni: miscAttive().map(([id, n]) => ({ misconcezione: MISC[id], volte: n })),
+    errori: errori.slice(0, 12), altri_errori: Math.max(0, errori.length - 12), fragili: fragili.slice(0, 12), risposte_scritte: scritte.slice(0, 6), riflessioni: P.note.slice(-5),
+    punti: P.xp, livello: livello(P.xp).nome, serie: serie() };
+}
+function esporta() { copia(REGOLE_TUTOR + "\nDati del corso di autovalutazione:\n" + JSON.stringify(datiTutor()), "Copiato: incollalo in una chat con Claude."); }
+function importa() {
+  $("#exp").innerHTML = '<label for="imp">Incolla qui il codice dei progressi copiato dall\'altro dispositivo</label><textarea id="imp" rows="4"></textarea><div class="row"><button data-a="importa2">Importa</button></div><p class="muted" id="impm">I progressi importati si uniscono a quelli presenti: non si perde nulla.</p>';
+  $("#imp").focus();
+}
+function importa2() {
+  try { const x = JSON.parse($("#imp").value); if (!x || !x.P || x.corso !== CHIAVE) throw 0; P = fondi(P, migra(x.P)); salva(); home(); di("Progressi importati."); }
+  catch (e) { $("#impm").textContent = "Codice non valido o di un altro corso: controlla di averlo copiato per intero."; }
+}
+function copiaAttestato() {
+  const L = mods(), n = $("#nm").value.trim() || "Nome non indicato"; P.nome = n.slice(0, 80); salva();
+  copia(`${C.titolo} · ${n} · completato il ${data(oggi())} · capitoli superati ${L.filter(superato).length} su ${L.length} · risposte valide ${pct(punteggio(L.flatMap(idDi)).p)}% · capitoli consolidati ${L.filter(consolidato).length}`, "Riepilogo copiato: incollalo in un messaggio.");
+}
+function raccogli() {
+  const rf = $("#rif"), pi = $("#pia"); let c = false;
+  if (rf && rf.value.trim()) { P.note.push({ g: oggi(), t: rf.value.trim().slice(0, 300) }); P.note = P.note.slice(-20); P.stat.scritte++; rf.value = ""; c = true; }
+  if (pi && pi.value.trim() !== P.piano) { P.piano = pi.value.trim().slice(0, 80); c = true; }
+  if (c) salva();
+}
+function migra(x) {
+  const p = Object.assign(nuovoP(), x); p.stat = Object.assign(nuovoP().stat, x.stat || {}); p.cal = Object.assign(nuovoP().cal, x.cal || {});
+  for (const r of Object.values(p.risposte || {})) if (r.val === undefined) {       // progressi della versione 1
+    r.box = Math.min(r.box || 0, 6); r.val = !!r.ok; r.gk = r.ok ? 1 : 0; r.ug = r.ok ? r.ultima : ""; r.f = 0; r.fac = 0; r.vg = r.ultima; r.vf = [0];
+    r.scad = piu(r.ultima || oggi(), r.ok ? INT[r.box] : 1); r.t = Date.parse(r.ultima) || 0;
+  }
+  p.v = 2; return p;
+}
+function fondi(a, b) {
+  const p = nuovoP(), nuovo = (b.agg || 0) > (a.agg || 0) ? b : a;
+  for (const id of new Set(Object.keys(a.risposte || {}).concat(Object.keys(b.risposte || {})))) { const x = a.risposte[id], y = b.risposte[id]; p.risposte[id] = !x ? y : !y ? x : (y.t || 0) > (x.t || 0) ? y : x; }
+  p.xp = Math.max(a.xp || 0, b.xp || 0); p.giorni = [...new Set((a.giorni || []).concat(b.giorni || []))].sort().slice(-800); p.badge = [...new Set((a.badge || []).concat(b.badge || []))];
+  for (const k in p.stat) p.stat[k] = Math.max((a.stat || {})[k] || 0, (b.stat || {})[k] || 0);
+  for (const k of ["s", "d"]) { const x = (a.cal || {})[k] || [0, 0], y = (b.cal || {})[k] || [0, 0]; p.cal[k] = y[1] > x[1] ? y : x; }
+  p.saltati = Object.assign({}, a.saltati, b.saltati); p.lette = Object.assign({}, a.lette, b.lette);
+  const note = {}; (a.note || []).concat(b.note || []).forEach(n => { note[n.g + n.t] = n; }); p.note = Object.values(note).sort((x, y) => x.g < y.g ? -1 : 1).slice(-20);
+  p.piano = nuovo.piano || a.piano || b.piano || ""; p.nome = nuovo.nome || a.nome || b.nome || ""; p.agg = Math.max(a.agg || 0, b.agg || 0);
+  return p;
+}
+function salva() {
+  P.agg = Date.now();
+  try { localStorage.setItem(CHIAVE, JSON.stringify(P)); } catch (e) {}
+  if (NET) { clearTimeout(TIMER); TIMER = setTimeout(spingi, 1500); }
+}
+function carica() {
+  try {
+    for (const k of [CHIAVE].concat(C.chiaviPrecedenti || [])) { const r = localStorage.getItem(k); if (r) { P = migra(JSON.parse(r)); break; } }
+    localStorage.setItem(CHIAVE + ":prova", "1"); localStorage.removeItem(CHIAVE + ":prova"); ARCH = "dispositivo";
+  } catch (e) {}
+}
+
+/* --- Funzioni che si accendono solo se l'artefatto dichiara le capacità db, user e sample --- */
+function firma(p) { let t = 0; for (const k in p.risposte) t += (p.risposte[k].t || 0) % 1e9; return [Object.keys(p.risposte).length, t, p.xp, p.giorni.length, p.badge.length, Object.keys(p.saltati).length, Object.keys(p.lette).length, p.note.length, p.piano, p.nome, JSON.stringify(p.cal), JSON.stringify(p.stat)].join("|"); }
+async function spingi() {
+  if (!NET) return; if (NET.occupato) { NET.ancora = true; return; } NET.occupato = true;
+  try {
+    const sn = await NET.doc.get(); let remoto = null;
+    if (sn.exists) { const r = sn.data(); if (r && r.dati) { remoto = migra(JSON.parse(r.dati)); P = fondi(P, remoto); } }
+    // Una lettura dalla cache che non trova nulla non prova che non ci sia nulla: in quel caso non si scrive.
+    if (sn.exists || !(sn.metadata && sn.metadata.fromCache)) {
+      // Si scrive solo se c'è qualcosa di nuovo rispetto a ciò che è già salvato: mai dati vuoti all'apertura.
+      if (firma(P) !== firma(remoto || nuovoP())) await NET.doc.set({ v: 2, corso: C.titolo, agg: new Date().toISOString(), dati: JSON.stringify(P) });
+      if (C.squadra) {
+        const L = mods(), r = { uid: NET.uid, capitoli: L.filter(superato).length, totCapitoli: L.length, valide: Object.keys(P.risposte).filter(valida).length, fatte: Object.keys(P.risposte).length }, k = [r.capitoli, r.totCapitoli, r.valide, r.fatte].join();
+        if (NET.riga === undefined) { const m = await NET.db.doc("progressi/" + NET.uid).get(), d = m.exists ? m.data() : null; NET.riga = d && d.fatte !== undefined ? [d.capitoli, d.totCapitoli, d.valide, d.fatte].join() : ""; }
+        if (k !== NET.riga && (r.fatte > 0 || NET.riga)) { r.agg = new Date().toISOString(); await NET.db.doc("progressi/" + NET.uid).set(r); NET.riga = k; }
+      }
+    }
+    NET.ok = true;
+    try { localStorage.setItem(CHIAVE, JSON.stringify(P)); } catch (e) {}
+  } catch (e) { NET.ok = false; }
+  NET.occupato = false; if (NET.ancora) { NET.ancora = false; spingi(); } else if (C.squadra && S.vista === "home") squadra();
+}
+async function squadra() {
+  const el = $("#sqb"); if (!el || !NET) return;
+  try {
+    const sn = await NET.db.collection("progressi").get();
+    const righe = sn.docs.map(x => x.data()).filter(x => x && x.uid && x.fatte > 0).sort((a, b) => (b.capitoli - a.capitoli) || (b.valide - a.valide)).slice(0, 30);
+    if (!righe.length || !$("#sqb")) return;
+    let nomi = {}; try { nomi = await NET.user.profiles(righe.map(r => r.uid)) || {}; } catch (e) {}
+    el.textContent = "";
+    const tot = document.createElement("p"); tot.className = "muted"; tot.textContent = `${righe.length} ${righe.length === 1 ? "persona" : "persone"} · ${righe.reduce((a, r) => a + (+r.capitoli || 0), 0)} capitoli superati in tutto. L'elenco segue i capitoli superati, non la velocità.`; el.append(tot);
+    righe.forEach(r => { const x = document.createElement("p"); if (r.uid === NET.uid) x.className = "io"; x.textContent = `${(nomi[r.uid] && nomi[r.uid].name) || "Collega"}${r.uid === NET.uid ? " (tu)" : ""} · ${+r.capitoli || 0} su ${+r.totCapitoli || 0} capitoli · ${+r.valide || 0} risposte valide`; el.append(x); });
+  } catch (e) {}
+}
+function accendi() {
+  const cl = window.claude; if (!cl || typeof cl.use !== "function") return;
+  try {
+    Promise.resolve(cl.use("sample")).then(s => { AI = s || null; }).catch(() => {});
+    Promise.all([cl.use("db"), cl.use("user")]).then(async ([db, user]) => {
+      if (!db || !user) return; const uid = await user.id(); if (!uid) return;
+      NET = { db, user, uid, doc: db.doc("data/users/" + uid + "/" + DOC) };
+      await spingi();
+      if (S.vista === "home") home();
+    }).catch(() => {});
+  } catch (e) {}
+}
+async function chiedi(input) { const r = await AI(input); return String((r && r.text) || "").trim(); }
+function aiErrore(e, btn, box, testo) {
+  const c = e && e.code;
+  if (c === "not_granted") { AI = null; btn.remove(); box.innerHTML = '<p class="muted">Le funzioni AI non sono attive per te su questa pagina: il corso funziona comunque.</p>'; }
+  else if (c === "rate_limited") { box.innerHTML = '<p class="muted">Hai raggiunto un limite di utilizzo: riprova tra qualche minuto.</p>'; setTimeout(() => { btn.disabled = false; }, 60000); }
+  else { box.innerHTML = `<p class="muted">${testo}</p>`; btn.disabled = false; }
+}
+async function aiSpiega(btn) {
+  const v = S.coda[S.i], q = v.q, box = $("#aix"), sc = tipo(q) === "scelta" && typeof S.scelta === "number";
+  btn.disabled = true; box.innerHTML = '<p class="muted">Chiedo a Claude… (usa i limiti del tuo piano)</p>';
+  S.dialogo = [{ role: "user", content: `Sei un tutor paziente. Uno studente ha sbagliato una domanda di un corso. Usa SOLO le informazioni di riferimento qui sotto, senza aggiungere fatti nuovi.\nDomanda: ${q.testo}\n${q.contesto ? "Contesto: " + q.contesto + "\n" : ""}${sc ? `Risposta scelta dallo studente: ${q.opzioni[S.scelta]}\nRisposta corretta: ${q.opzioni[q.corretta]}\nPerché la scelta è errata (riferimento): ${q.feedback[S.scelta]}\n` : ""}Principio (riferimento): ${q.spiegazione}\nScrivi in italiano, al massimo 90 parole, dando del tu: 1) spiega l'errore con un esempio o un'analogia diversi da quelli del riferimento; 2) chiudi con UNA sola domanda breve che verifichi la comprensione in una situazione nuova, senza dare la risposta. Niente elogi generici.` }];
+  try {
+    const t = await chiedi(S.dialogo); S.dialogo.push({ role: "assistant", content: t });
+    box.innerHTML = '<div class="fb"><b>Tutor AI</b><p id="aitx"></p><label for="air">La tua risposta alla domanda del tutor</label><textarea id="air" rows="3"></textarea><div class="row"><button class="sec" data-a="airisposta">Dimmi se ho capito</button></div><div id="aiv2"></div><p class="muted">Testo generato da un modello AI a partire dalla spiegazione del corso: può contenere errori e non modifica il punteggio.</p></div>';
+    $("#aitx").textContent = t;
+  } catch (e) { aiErrore(e, btn, box, "Il tutor AI non è disponibile in questo momento."); }
+}
+async function aiRisposta(btn) {
+  const r = $("#air").value.trim(), out = $("#aiv2"); if (r.length < 5 || !S.dialogo) return;
+  btn.disabled = true; out.innerHTML = '<p class="muted">Chiedo a Claude…</p>';
+  try {
+    const t = await chiedi(S.dialogo.concat([{ role: "user", content: `Risposta dello studente: «${r}». In italiano, al massimo 60 parole: di' se il ragionamento regge e che cosa manca o va corretto, usando solo le informazioni di riferimento. Niente elogi generici, nessun fatto nuovo.` }]));
+    out.innerHTML = '<p id="aitx2"></p>'; $("#aitx2").textContent = t; P.stat.scritte++; salva();
+  } catch (e) { aiErrore(e, btn, out, "Il tutor AI non è disponibile in questo momento."); }
+}
+async function aiValuta(btn) {
+  const q = S.coda[S.i].q, out = $("#aiv"); btn.disabled = true; out.innerHTML = '<p class="muted">Chiedo a Claude… (usa i limiti del tuo piano)</p>';
+  try {
+    const t = await chiedi(`Valuta in modo formativo la risposta di uno studente a una domanda aperta. Basati solo sulla risposta modello e sui criteri; accetta formulazioni diverse se il concetto è corretto; non aggiungere fatti nuovi.\nDomanda: ${q.testo}\nRisposta modello: ${q.modello}\nCriteri:\n${q.criteri.map((c, i) => `${i + 1}) ${c}`).join("\n")}\nRisposta dello studente: «${S.nota}»\nRispondi SOLO con JSON valido, senza altro testo: {"criteri":[{"n":1,"ok":true,"perche":"massimo 20 parole"}],"commento":"massimo 40 parole: un consiglio concreto, niente elogi generici"}`);
+    const j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    (j.criteri || []).forEach(c => { const cb = $("#cr" + (c.n - 1)), n = $("#crn" + (c.n - 1)); if (cb) cb.checked = !!c.ok; if (n) n.textContent = ` — Claude: ${c.ok ? "soddisfatto" : "non soddisfatto"}. ${c.perche || ""}`; });
+    out.innerHTML = '<p id="aic"></p><p class="muted">Valutazione di un modello AI: può sbagliare. Se non sei d\'accordo correggi le spunte: decidi tu.</p>'; $("#aic").textContent = j.commento || "";
+  } catch (e) { aiErrore(e, btn, out, "La valutazione AI non è disponibile: procedi con l'autovalutazione."); }
+}
+
+/* --- Eventi e avvio --- */
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; const a = b.dataset.a, id = b.dataset.id, v = S.coda[S.i];
+  raccogli();
+  if (a === "home") home();
+  else if (a === "oggi" || a === "misto") avvia(a);
+  else if (a === "errori") avvia("errori");
+  else if (a === "recupera") avvia("errori", id);
+  else if (a === "modulo" || a === "ingresso") avvia(a, id);
+  else if (a === "lezione") lezione(id, 0, "libera");
+  else if (a === "lez") lezione(S.lez.id, S.lez.i + (+b.dataset.d), S.lez.fase);
+  else if (a === "domande") domanda();
+  else if (a === "riepilogo") riepilogo();
+  else if (a === "risultati") risultati();
+  else if (a === "glossario") glossario();
+  else if (a === "esporta") esporta();
+  else if (a === "progressi") copia(JSON.stringify({ corso: CHIAVE, v: 2, P }), "Codice dei progressi copiato: incollalo in «Importa progressi» sull'altro dispositivo.");
+  else if (a === "importa") importa();
+  else if (a === "importa2") importa2();
+  else if (a === "attestato") copiaAttestato();
+  else if (a === "scopri") { const pre = $("#pre"); S.nota = pre ? pre.value.trim() : ""; $("#corpo").innerHTML = corpo(v); const o = $(".opt"); if (o) o.focus(); }
+  else if (a === "scegli") { S.scelta = +b.dataset.k; $$(".opt").forEach(o => o.setAttribute("aria-pressed", o === b)); abilita(); }
+  else if (a === "spunta" || a === "ordina") {
+    const k = +b.dataset.k, p = S.scelta.indexOf(k); if (p >= 0) S.scelta.splice(p, 1); else S.scelta.push(k);
+    $$(".opt").forEach(o => { const n = S.scelta.indexOf(+o.dataset.k); o.setAttribute("aria-pressed", n >= 0); if (a === "ordina") o.querySelector(".num").textContent = n >= 0 ? (n + 1) + "." : ""; });
+    abilita();
+  }
+  else if (a === "conf") { S.conf = b.dataset.c; $("#c1").setAttribute("aria-pressed", S.conf === "sicuro"); $("#c2").setAttribute("aria-pressed", S.conf === "incerto"); abilita(); }
+  else if (a === "indizio") { S.hint = true; $("#hint").innerHTML = `<div class="fb"><b>Indizio</b><p>${esc(v.q.indizio)}</p></div>`; di("Indizio: " + v.q.indizio); b.remove(); }
+  else if (a === "verifica" || a === "conferma") verifica();
+  else if (a === "avanti") { S.i++; domanda(); }
+  else if (a === "aispiega") aiSpiega(b);
+  else if (a === "airisposta") aiRisposta(b);
+  else if (a === "aivaluta") aiValuta(b);
+});
+app.addEventListener("input", e => { if (e.target.id === "ris") abilita(); });
+function istantanea() { return { vista: S.vista, tipo: S.tipo, i: S.i, modulo: S.modulo, coda: S.vista === "domanda" ? S.coda.map(v => [v.d.id, v.f, v.ripresa ? 1 : 0]) : [] }; }
+function ripristina(h) {
+  const tutte = mods().flatMap(m => m.domande.map(d => ({ d, m })));
+  const coda = (h.coda || []).map(([id, f, rip]) => { const x = tutte.find(y => y.d.id === id); return x ? voce(x.d, x.m, !!rip, f) : null; }).filter(Boolean);
+  if (!coda.length || !(h.i < coda.length)) return false;
+  Object.assign(S, { tipo: h.tipo || "misto", coda, i: h.i || 0, modulo: h.modulo || null, ingresso: null, esiti: [] }); return true;
+}
+function avvio(h) {
+  $("#t").textContent = C.titolo; $("#st").textContent = C.sottotitolo; carica();
+  if (h && h.vista === "domanda" && ripristina(h)) domanda(); else home();
+  accendi();
+}
+const HOT = window.claude && window.claude.hot;
+if (HOT && HOT.snapshot) { try { HOT.snapshot(istantanea); } catch (e) {} }
+if (HOT && HOT.ready) HOT.ready(avvio); else avvio((HOT && HOT.data) || {});
+</script>
+</body>
+</html>
