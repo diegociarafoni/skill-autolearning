@@ -19,7 +19,8 @@ Il template contiene un esempio completo e valido con tutti i tipi di domanda: p
 | `soglia` | sì | Quota di risposte valide per superare un capitolo (0.8). |
 | `gioco` | sì | `false` nasconde punti, livelli, serie e badge. |
 | `sbloccoProgressivo` | sì | `false` apre subito tutti i capitoli (formazione interna a moduli indipendenti). |
-| `teoriaPrima` | sì | `false`: lezione dopo il primo tentativo. `true`: lezione prima delle domande nuove del capitolo, anche nella sessione del giorno (che allora introduce un capitolo per volta). |
+| `teoriaPrima` | sì | Sempre `true`: lezione prima delle domande nuove del capitolo, anche nella sessione del giorno (che allora introduce un capitolo per volta). `false` è ammesso solo insieme a `soloQuiz`. |
+| `soloQuiz` | no | `true` solo se l'utente ha chiesto in modo esplicito un quiz senza teoria: disattiva i controlli sulla lezione. |
 | `padronanza` | no | `"giorni"` (predefinito): per avanzare vale la prima risposta data a una formulazione; ripetere la stessa formulazione nello stesso giorno fissa ma non conta. `"sessione"`: conta anche il recupero immediato (corsi brevi, eventi di un giorno). |
 | `pensaPrima` | no | Predefinito `true`: nelle domande a scelta di livello Ricordare, Comprendere e Applicare le opzioni compaiono dopo che l'utente ha pensato alla risposta. |
 | `sessione` | no | Domande della sessione quotidiana (predefinito 5, da 3 a 10). |
@@ -37,7 +38,7 @@ Il template contiene un esempio completo e valido con tutti i tipi di domanda: p
 | `id`, `titolo`, `capitolo` | `capitolo`: massimo 3 frasi che legano il contenuto alla missione. |
 | `obiettivi` | 2-4 obiettivi misurabili con un verbo di Bloom. Ogni domanda ne indica uno. |
 | `misconcezioni` | Dizionario `{ id: "idea sbagliata, in una frase" }`: l'elenco chiuso degli errori tipici del capitolo. Id unici in tutto il corso. |
-| `teoria` | Due forme. Scheda unica: elenco di paragrafi, massimo 150 parole. Lezione a schede: elenco di `{ titolo, testo: [paragrafi], punti: [elenco], esempio, codice }`, da 2 a 5 schede, una sola idea per scheda, massimo 100 parole ciascuna e 350 in tutto. |
+| `teoria` | Lezione a schede: elenco di `{ titolo, testo: [paragrafi], punti: [elenco], esempio, codice }`, da 3 a 6 schede, una sola idea per scheda, massimo 120 parole ciascuna, tra 150 e 600 in tutto. La forma a scheda unica (elenco di paragrafi) resta leggibile dal motore ma è accettata solo con `soloQuiz`. |
 | `domande` | Almeno 5, così la soglia ammette un errore. |
 
 ## Domanda: campi comuni

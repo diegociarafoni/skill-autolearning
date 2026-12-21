@@ -28,7 +28,7 @@ La complessità è il punto d'arrivo del corso, non il livello di partenza di ch
 |---|---|
 | Essenziale | Circa 60% Ricordare e Comprendere, 40% Applicare; `livello` 1-2; scenari brevi con un solo vincolo; lezioni più ampie; prova finale su Applicare e Analizzare |
 | Operativo (predefinito) | Circa 30% Ricordare e Comprendere, 50% Applicare, 20% Analizzare; `livello` 1-3; una variante per metà delle applicative |
-| Avanzato | Al massimo 15% Ricordare e Comprendere, il resto Applicare, Analizzare e Valutare; `livello` 2-3; scenari con più vincoli e dati superflui; più domande `aperta`; distrattori corretti in altri contesti; lezioni ridotte a richiami |
+| Avanzato | Al massimo 15% Ricordare e Comprendere, il resto Applicare, Analizzare e Valutare; `livello` 2-3; scenari con più vincoli e dati superflui; più domande `aperta`; distrattori corretti in altri contesti; lezioni più dense (criteri di scelta, casi limite), mai più corte |
 
 Dal ritmo e dal tempo ai parametri (circa 1 minuto e mezzo per domanda a scelta, 3 per una aperta, 1 minuto per scheda di lezione):
 
@@ -62,7 +62,7 @@ Massimo quattro domande, in un solo messaggio. Sono quelle che l'agente non può
 | Che cosa devono saper fare | «Mi descriva tre situazioni reali in cui, dopo il corso, la persona deve decidere o agire.» Non chiedere un elenco di argomenti. | Obiettivi, scenari delle domande applicative, prova finale |
 | Errori tipici | «Quali sbagli vede commettere oggi, o quali convinzioni errate circolano?» | `misconcezioni` e distrattori |
 | Perimetro e fonti | «Che cosa resta fuori? Quali fonti fanno testo: norma, procedura interna, documenti caricati?» | Capitoli, `fonte` e `link`, ciò che non va trasformato in domanda |
-| Livello di partenza | Principiante, con basi, esperto che si aggiorna | `teoriaPrima`, quota di domande Ricordare, prova d'ingresso |
+| Livello di partenza | Principiante, con basi, esperto che si aggiorna | Densità delle lezioni, quota di domande Ricordare, prova d'ingresso. Non cambia l'ordine: la lezione viene sempre prima delle domande |
 
 Se l'utente non sa indicare gli errori tipici, proponine tu tre o quattro plausibili e chiedi quali riconosce: è più facile correggere che inventare.
 

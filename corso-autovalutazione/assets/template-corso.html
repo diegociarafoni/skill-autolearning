@@ -84,7 +84,7 @@ const CORSO = {
   soglia: 0.8,
   gioco: true,               // false: nasconde punti, livelli, serie e badge
   sbloccoProgressivo: true,  // false: tutti i capitoli subito accessibili
-  teoriaPrima: false,        // false: lezione dopo il primo tentativo (effetto pre-test); true: lezione prima delle domande
+  teoriaPrima: true,         // prima la lezione, poi le domande: è la regola. false solo con soloQuiz: true, su richiesta esplicita dell'utente
   padronanza: "giorni",      // "giorni": per avanzare vale la prima risposta, non la ripetizione nello stesso giorno; "sessione": vale anche il recupero immediato
   pensaPrima: true,          // nelle domande semplici le opzioni compaiono dopo aver pensato alla risposta
   sessione: 5,               // domande della sessione di oggi
@@ -95,6 +95,8 @@ const CORSO = {
       misconcezioni: { semplice: "Applicare il tasso sempre al capitale iniziale, come nell'interesse semplice", periodo: "Contare un solo periodo invece di tutti quelli indicati" },
       teoria: [
         { titolo: "Il principio", testo: ["Nell'interesse composto gli interessi di ogni periodo si aggiungono al capitale e fruttano a loro volta: il montante è C x (1 + i)^n."], esempio: "1.000 euro al 10% per 2 anni: 1.000 x 1,1 x 1,1 = 1.210 euro." },
+        { titolo: "Un esempio svolto", testo: ["2.000 euro al 5% per 3 anni. Primo anno: 2.000 x 1,05 = 2.100. Secondo: 2.100 x 1,05 = 2.205. Terzo: 2.205 x 1,05 = 2.315,25."], punti: ["Ogni anno si parte dal montante dell'anno prima", "In formula: 2.000 x 1,05^3"] },
+        { titolo: "Semplice o composto", testo: ["Nell'interesse semplice il tasso si applica ogni anno al solo capitale iniziale: gli interessi non fruttano. Nel composto fruttano, e la differenza cresce con il numero di periodi."], esempio: "1.000 euro al 10%: dopo 2 anni 1.200 con il semplice e 1.210 con il composto; dopo 10 anni 2.000 contro circa 2.594." },
         { titolo: "L'errore tipico", testo: ["Applicare il tasso sempre al capitale iniziale dà l'interesse semplice: funziona solo per un periodo."] }
       ],
       domande: [

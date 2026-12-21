@@ -85,13 +85,13 @@ Una variante è un'altra formulazione della stessa domanda: stesso obiettivo, st
 - La valutazione è formativa: decide l'utente, confrontando la propria risposta con il modello. Se il corso può chiamare Claude, il parere dell'AI precompila le spunte ma non sostituisce il giudizio dell'utente.
 
 ## Lezioni a schede
-Se l'utente chiede un corso, e non solo un quiz o un ripasso, ogni capitolo ha una lezione vera, non un riassunto.
-- Da 2 a 4 schede per capitolo, una sola idea per scheda, massimo 100 parole ciascuna: testo breve, eventuale elenco di 2-4 punti, un esempio concreto del contesto dell'utente.
+Prima la teoria, poi le domande: ogni capitolo ha una lezione vera, non un riassunto, mostrata prima delle domande. Vale a ogni livello: le domande misurano e fissano, ma è la lezione che insegna.
+- Da 3 a 6 schede per capitolo, una sola idea per scheda, massimo 120 parole ciascuna: testo breve, eventuale elenco di 2-4 punti, un esempio concreto del contesto dell'utente.
 - Niente decorazioni: ogni frase serve a rispondere alle domande del capitolo. Evidenzia nel titolo della scheda il concetto chiave.
 - Per gli obiettivi di livello Applicare: una scheda con un esempio svolto passo per passo; la prima domanda applicativa del capitolo ne è la versione da completare.
 - Chiudi con la scheda sull'errore tipico da evitare.
-- La lezione copre tutti gli obiettivi senza ripetere le spiegazioni delle domande, e contiene solo fatti sostenuti dalle fonti del corso.
-- Per chi ha già basi basta la scheda unica (massimo 150 parole) mostrata dopo il primo tentativo.
+- La lezione copre tutti gli obiettivi e contiene solo fatti sostenuti dalle fonti del corso. Prova di completezza: per ogni domanda del capitolo, il fatto o il criterio che decide la risposta deve comparire in una scheda; se manca, aggiungilo alla lezione o togli la domanda.
+- Per un pubblico esperto la lezione diventa più densa (meno definizioni, più criteri di scelta, casi limite e confronti), non più corta e non spostata dopo le domande.
 
 ## Difficoltà e fonti
 - `livello` misura la difficoltà della singola domanda: 1 = un solo concetto; 2 = applicazione o confronto tra due concetti; 3 = scenario con più vincoli o giudizio motivato. Non dipende dal numero del capitolo.

@@ -49,6 +49,7 @@ if (C.id === undefined) A('Manca "id": la chiave dei progressi salvati dipende d
 else if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(C.id)) E('"id" deve avere 3-40 caratteri tra lettere minuscole, cifre e trattini.');
 if (!(typeof C.soglia === "number" && C.soglia > 0 && C.soglia <= 1)) E('"soglia" deve essere un numero tra 0 e 1 (es. 0.8).');
 for (const k of ["gioco", "sbloccoProgressivo", "teoriaPrima"]) if (typeof C[k] !== "boolean") E(`"${k}" deve essere true o false.`);
+if (C.teoriaPrima === false && C.soloQuiz !== true) E('"teoriaPrima" è false: la regola è prima la teoria, poi le domande. È ammesso solo con "soloQuiz": true, quando l\'utente ha chiesto in modo esplicito un quiz senza teoria.');
 for (const k of ["pensaPrima", "squadra", "attestato"]) if (C[k] !== undefined && typeof C[k] !== "boolean") E(`"${k}", se presente, deve essere true o false.`);
 if (C.padronanza !== undefined && !["giorni", "sessione"].includes(C.padronanza)) E('"padronanza" deve essere "giorni" o "sessione".');
 if (C.sessione !== undefined && !(Number.isInteger(C.sessione) && C.sessione >= 3 && C.sessione <= 10)) E('"sessione" deve essere un intero tra 3 e 10.');
@@ -150,12 +151,13 @@ function controllaModulo(mod, finale) {
     const T = [].concat(mod.teoria || []), schede = T.every(x => typeof x === "string") ? [{ testo: T }] : T.map(x => typeof x === "string" ? { testo: [x] } : x);
     const ps = c => parole([c.titolo, c.testo, c.punti, c.esempio, c.codice].flat().filter(Boolean));
     if (!T.length || !schede.every(c => c && ps(c))) E(`${nome}: "teoria" mancante o con una scheda vuota.`);
-    else if (schede.length === 1) { if (ps(schede[0]) > 170) A(`${nome}: scheda di teoria di ${ps(schede[0])} parole (massimo 150): dividila in più schede o accorciala.`); }
-    else {
-      if (schede.length > 5) A(`${nome}: ${schede.length} schede di lezione (massimo 5).`);
-      const lunghe = schede.filter(c => ps(c) > 110).length, tot = schede.reduce((a, c) => a + ps(c), 0);
-      if (lunghe) A(`${nome}: ${lunghe} schede di lezione superano le 100 parole: una scheda, un'idea.`);
-      if (tot > 380) A(`${nome}: lezione di ${tot} parole in tutto (massimo 350).`);
+    else if (C.soloQuiz !== true) {
+      const lunghe = schede.filter(c => ps(c) > 130).length, tot = schede.reduce((a, c) => a + ps(c), 0);
+      if (schede.length < 3) E(`${nome}: lezione di ${schede.length} schede (minimo 3): la teoria viene prima delle domande e deve bastare per rispondere.`);
+      else if (tot < 150) E(`${nome}: lezione di ${tot} parole in tutto: è un riassunto, non una lezione (minimo 150).`);
+      if (schede.length > 6) A(`${nome}: ${schede.length} schede di lezione (massimo 6).`);
+      if (lunghe) A(`${nome}: ${lunghe} schede di lezione superano le 120 parole: una scheda, un'idea.`);
+      if (tot > 650) A(`${nome}: lezione di ${tot} parole in tutto (massimo 600).`);
     }
   }
   if (!Array.isArray(mod.domande) || !mod.domande.length) { E(`${nome}: nessuna domanda.`); return; }
